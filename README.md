@@ -134,6 +134,26 @@ as Dropbox or iCloud, which can strip the signature during the copy and leave OB
 refusing to load the plugin. Fully quit and relaunch OBS afterward, since plugins
 load only at startup.
 
+## Installing a released build
+
+**The recommended way to install is to build it yourself** (see [Building](#building)).
+It's a two-command CMake build, you get a binary matched to your own setup, and you
+skip the hassle below.
+
+Prebuilt packages are on the [Releases](https://github.com/madgoatlabs/obs-megaslide/releases)
+page for convenience, but they are **unsigned** (no Apple Developer ID, no code-signing
+certificate), so macOS and Windows will treat them as suspicious and make you jump
+through a hoop to allow them. That is expected for an unsigned open-source plugin; the
+source being public is what you verify instead of a signature. If you go this route:
+
+- **macOS** (`.pkg`): double-clicking is blocked as "unidentified developer." Allow it
+  with right-click (Control-click) → **Open** → confirm **Open**, or from a terminal:
+  `xattr -dr com.apple.quarantine <file>.pkg && sudo installer -pkg <file>.pkg -target /`
+- **Windows** (`.zip`): SmartScreen may warn; extract it into your OBS plugins folder.
+- **Linux** (`.deb`): `sudo dpkg -i <file>.deb`.
+
+Either way, fully quit and relaunch OBS afterward. Really, though: build it yourself.
+
 ## Using it in OBS
 
 Add a source, choose Megaslide, and set:

@@ -38,7 +38,7 @@
     },
     "name": "obs-megaslide",
     "displayName": "OBS Megaslide",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "author": "Kevin Kelm",
     "website": "https://github.com/madgoatlabs/obs-megaslide",
     "email": "triggur@gmail.com"
