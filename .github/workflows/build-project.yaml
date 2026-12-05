@@ -90,11 +90,10 @@ jobs:
           : Set Up Environment 🔧
           if (( ${+RUNNER_DEBUG} )) setopt XTRACE
 
-          print '::group::Select newest Xcode (OBS 33.x needs Xcode 26.5+)'
-          print -l /Applications/Xcode*.app
-          local -a xcodes=(/Applications/Xcode_26*.app(NOn))
+          print '::group::Select Xcode 16.x (matches the OBS 32.x build toolchain)'
+          local -a xcodes=(/Applications/Xcode_16*.app(NOn))
           if (( ${#xcodes} == 0 )) {
-            print 'error: no Xcode 26.x on this runner; OBS 33.x requires Xcode 26.5+'
+            print 'error: no Xcode 16.x on this runner'
             exit 1
           }
           sudo xcode-select --switch ${xcodes[1]}/Contents/Developer
