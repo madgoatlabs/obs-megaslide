@@ -101,7 +101,9 @@ ads/                          root: play its entries top to bottom, one per pass
 
 ## Building
 
-macOS, with Xcode and CMake 3.28+ installed:
+macOS, with CMake 3.28+ and Xcode 26.5 or newer. (The configure step builds OBS's
+own sources, and OBS 33.x requires that Xcode / SDK; an older Xcode will stop the
+build before it reaches this plugin's code.)
 
 ```sh
 cmake --preset macos
