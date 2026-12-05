@@ -3,6 +3,11 @@
 A slideshow source for [OBS Studio](https://obsproject.com/) that plays images in
 a deterministic, folder-defined order instead of a flat shuffled list.
 
+> **Status: provided as-is, not actively maintained.** It was built for my own use
+> and shared in case it is useful. It works, but I may not respond to issues or
+> review pull requests. Forks are welcome, and anyone wanting to carry it further
+> (including Windows/Linux testing) is encouraged to fork.
+
 OBS's built-in slideshow source plays a single flat list of files, and in random
 mode gives no control over ordering. It also doesn't re-read the folder while
 running: when you add, remove, or change files on disk, nothing updates until the
