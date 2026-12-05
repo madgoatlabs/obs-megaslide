@@ -109,12 +109,13 @@ cmake --build --preset macos
 ```
 
 The first configure downloads the OBS sources and prebuilt dependencies pinned in
-`buildspec.json`. The default pins **OBS 32.0.1** on purpose: a plugin loads in the
-OBS version it was built against and every later one, so building against 32.x keeps
-it compatible with OBS 32 and 33+. To target a different release, copy the
-`obs-studio`, `prebuilt`, and `qt6` versions and hashes from that release into this
-file (32.x keeps them in its own `buildspec.json`, 33.x in `CMakePresets.json`).
-Note that newer OBS releases may require a newer Xcode to build.
+`buildspec.json`. The default pins **OBS 31.1.1** on purpose: a plugin loads in the
+OBS version it was built against and every later one, so building against 31.x keeps
+it compatible with OBS 31, 32, and 33+. (OBS 32 added a Swift Metal renderer that is
+awkward to build on hosted CI runners; 31.x avoids it with no loss to this plugin.)
+To target a different release, copy the `obs-studio`, `prebuilt`, and `qt6` versions
+and hashes from that release into this file. Note that newer OBS releases may
+require a newer Xcode to build.
 
 Seed a build number before the first local build by creating
 `cmake/.CMakeBuildNumber` containing a single number (for example `0`). CMake
@@ -152,7 +153,7 @@ Add a source, choose Megaslide, and set:
 
 ## Requirements
 
-- OBS Studio 32 or newer (the released build targets OBS 32.x and loads in later
+- OBS Studio 31 or newer (the released build targets OBS 31.x and loads in later
   versions).
 - The build instructions above are for macOS. The code is cross-platform and
   Windows/Linux builds use the same CMake presets, but those are currently

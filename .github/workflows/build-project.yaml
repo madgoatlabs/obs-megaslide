@@ -90,13 +90,15 @@ jobs:
           : Set Up Environment 🔧
           if (( ${+RUNNER_DEBUG} )) setopt XTRACE
 
-          print '::group::Select Xcode 16.x (matches the OBS 32.x build toolchain)'
-          local -a xcodes=(/Applications/Xcode_16*.app(NOn))
+          print '::group::Select Xcode 16.x (OBS 31.x build toolchain)'
+          # Highest concrete versioned 16.x (not the bare Xcode_16.app symlink),
+          # so the selection is deterministic across runner images.
+          local -a xcodes=(/Applications/Xcode_16.[0-9]*.app(Nn))
           if (( ${#xcodes} == 0 )) {
             print 'error: no Xcode 16.x on this runner'
             exit 1
           }
-          sudo xcode-select --switch ${xcodes[1]}/Contents/Developer
+          sudo xcode-select --switch ${xcodes[-1]}/Contents/Developer
           xcodebuild -version
           print '::endgroup::'
 
