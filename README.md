@@ -25,7 +25,7 @@ showing by dropping files into a synced folder with no one on site to touch OBS.
 
 - **Manage it remotely.** It re-reads the folder while running, so you change what's
   on screen by dropping, removing, or replacing images in a synced folder (Dropbox,
-  a file share, `scp`) — the display updates within seconds, with no blank frames,
+  a file share, `scp`). The display updates within seconds, with no blank frames,
   without losing its place, and with nobody on site touching OBS.
 - Order comes from the folder layout, so there is no file list to maintain.
 - Per-folder playback modes: step through in order, pick at random without
