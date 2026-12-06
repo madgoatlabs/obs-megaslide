@@ -1,8 +1,8 @@
 # OBS Megaslide
 
 A directory-driven slideshow source for [OBS Studio](https://obsproject.com/) that
-gives you fine-grained control over playback order, instead of one flat shuffled
-list.
+gives you fine-grained control over playback order and remote management, instead of
+one flat shuffled list.
 
 > **Status: provided as-is, not actively maintained.** It was built for my own use
 > and shared in case it is useful. It works, but I may not respond to issues or
@@ -23,12 +23,14 @@ showing by dropping files into a synced folder with no one on site to touch OBS.
 
 ## Features
 
+- **Manage it remotely.** It re-reads the folder while running, so you change what's
+  on screen by dropping, removing, or replacing images in a synced folder (Dropbox,
+  a file share, `scp`) — the display updates within seconds, with no blank frames,
+  without losing its place, and with nobody on site touching OBS.
 - Order comes from the folder layout, so there is no file list to maintain.
 - Per-folder playback modes: step through in order, pick at random without
   repeats, or spend one turn showing a whole folder.
 - Nested folders, each keeping its own independent position.
-- Live re-scan: add, remove, or overwrite an image and it is picked up within a
-  few seconds, with no blank frames and without losing the current position.
 - Cut, fade, swipe, and slide transitions. Tick several and it rotates through
   them, one per slide.
 - Preserves aspect. Images smaller than the frame are shown at native size by
