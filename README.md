@@ -1,7 +1,8 @@
 # OBS Megaslide
 
-A slideshow source for [OBS Studio](https://obsproject.com/) that plays images in
-a deterministic, folder-defined order instead of a flat shuffled list.
+A directory-driven slideshow source for [OBS Studio](https://obsproject.com/) that
+gives you fine-grained control over playback order, instead of one flat shuffled
+list.
 
 > **Status: provided as-is, not actively maintained.** It was built for my own use
 > and shared in case it is useful. It works, but I may not respond to issues or

@@ -1,4 +1,4 @@
-// OBS Megaslide -- a deterministic, directory-driven slideshow source for OBS.
+// OBS Megaslide -- a directory-driven slideshow source for OBS.
 //
 // Slide order is computed by sequencer.hpp. This file is the OBS integration:
 // it feeds that order through OBS transition sources (cut/fade/swipe/slide plus
@@ -422,7 +422,7 @@ OBS_MODULE_USE_DEFAULT_LOCALE(PLUGIN_NAME, "en-US")
 
 MODULE_EXPORT const char *obs_module_description(void)
 {
-    return "Megaslide -- deterministic, directory-driven slideshow source";
+    return "Megaslide -- directory-driven slideshow source with fine-grained control over playback order";
 }
 
 MODULE_EXPORT bool obs_module_load(void)
